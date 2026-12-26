@@ -1,0 +1,10 @@
+{
+  "name": "AV Construções - Gestão de Obras",
+  "short_name": "AV Construções",
+  "lang": "pt-BR",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#070b10",
+  "theme_color": "#05090d",
+  "icons": []
+}

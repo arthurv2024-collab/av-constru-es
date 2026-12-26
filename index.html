@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#05090d">
+<title>AV Construções | Gestão de Obras</title>
+<link rel="manifest" href="manifest.json">
+<style>
+:root{--azul:#123b5d;--azul2:#1d5d85;--fundo:#eef4f8;--branco:#fff;--texto:#182331;--cinza:#687789;--borda:#d9e4ec;--verde:#16845b;--vermelho:#bd3b42;--laranja:#d97706;--roxo:#7254a6;--turquesa:#0e8790}
+*{box-sizing:border-box}body{margin:0;background:var(--fundo);color:var(--texto);font:15px system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:linear-gradient(120deg,#102b46,#1d5d85 65%,#0e8790);color:white;padding:20px 16px 16px;position:sticky;top:0;z-index:5}
+header h1{font-size:20px;margin:0}header p{margin:4px 0 0;color:#d6e4f2;font-size:13px}
+nav{display:flex;gap:7px;overflow:auto;padding:10px;background:#fff;border-bottom:1px solid var(--borda);position:sticky;top:75px;z-index:4}
+nav button{white-space:nowrap;border:1px solid var(--borda);background:#fff;color:var(--azul);border-radius:9px;padding:9px 12px;font-weight:650}
+nav button.ativo{background:linear-gradient(120deg,var(--azul),var(--turquesa));color:#fff;border-color:var(--azul)}
+main{max-width:900px;margin:auto;padding:16px}.pagina{display:none}.pagina.ativa{display:block}
+h2{font-size:20px;margin:4px 0 14px}.sub{color:var(--cinza);font-size:13px;margin-top:-8px;margin-bottom:15px}
+.grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.resumo,.cartao,.painel{background:white;border:1px solid var(--borda);border-radius:13px;padding:14px}
+.resumo{box-shadow:0 3px 12px #163b5d0b;border-top:3px solid var(--turquesa)}.resumo:nth-child(2){border-top-color:var(--laranja)}.resumo:nth-child(3){border-top-color:var(--verde)}.resumo:nth-child(4){border-top-color:var(--vermelho)}.resumo strong{display:block;font-size:23px;color:var(--azul)}.resumo span{font-size:12px;color:var(--cinza)}
+.cartao{margin:10px 0}.cartao h3{margin:0 0 6px;font-size:16px}.cartao p{margin:4px 0;color:var(--cinza);font-size:13px}
+.acoes{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+button,.botao{cursor:pointer;border:0;border-radius:9px;padding:10px 13px;background:var(--azul);color:white;font-weight:650;font-size:14px}
+button.sec{background:#eaf0f6;color:var(--azul)}button.destaque{background:linear-gradient(120deg,#087f8c,#1769aa)}button.perigo{background:#fff0ef;color:var(--vermelho)}
+form{display:grid;gap:10px;background:#fff;border:1px solid var(--borda);padding:14px;border-radius:13px;margin:12px 0}
+label{font-size:13px;font-weight:650;color:#35465a}input,select,textarea{width:100%;margin-top:5px;padding:11px;border:1px solid #ccd6e1;border-radius:8px;font:inherit;background:#fff;color:var(--texto)}
+textarea{min-height:76px;resize:vertical}.linha{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vazio{padding:24px;text-align:center;color:var(--cinza);background:#fff;border:1px dashed #cbd5df;border-radius:12px}
+.topo-lista{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+small{color:var(--cinza)}.dinheiro{font-weight:750}.positivo{color:var(--verde)}.negativo{color:var(--vermelho)}
+footer{text-align:center;color:var(--cinza);font-size:12px;padding:24px}
+.foto{width:100%;max-height:260px;object-fit:cover;border-radius:10px;background:#edf2f7}.foto-grade{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.foto-item{background:white;border:1px solid var(--borda);border-radius:12px;padding:9px;min-width:0}.foto-item p{font-size:12px;color:var(--cinza);margin:5px 0}.obra-painel{border-left:5px solid var(--turquesa);box-shadow:0 4px 16px #163b5d0c}.obra-painel .grade{margin-top:10px}.obra-painel .resumo strong{font-size:18px}.obra-painel .obra-cabecalho{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}.obra-painel .situacao{font-size:11px;padding:4px 8px;border-radius:20px;background:#e8f4ee;color:#176b48;font-weight:700}.obra-painel .mini-info{display:flex;gap:12px;flex-wrap:wrap;margin:7px 0;color:var(--cinza);font-size:12px}.obra-painel .acoes button{flex:1}.indicador{display:inline-block;padding:4px 8px;border-radius:20px;background:#e7f5f5;color:#086a72;font-size:11px;font-weight:700}.profissionais{border:1px solid var(--borda);border-radius:10px;padding:11px;background:#f8fafc}.profissionais summary{cursor:pointer;font-weight:700;color:var(--azul);padding:3px}.profissionais label{display:block;margin-top:10px}
+@media(max-width:520px){.grade{grid-template-columns:1fr 1fr}.linha{grid-template-columns:1fr}main{padding:12px}.resumo{padding:12px}}
+
+/* Identidade visual AV Construções: preto, azul, branco e verde.
+   Alteração somente visual; estrutura, funções e chave de armazenamento preservadas. */
+:root{--azul:#1677d2;--azul2:#2589e8;--fundo:#070b10;--branco:#111923;--texto:#f4f7fb;--cinza:#aab7c6;--borda:#26384a;--verde:#20b878;--vermelho:#ff626b;--laranja:#e5a23c;--roxo:#9b82df;--turquesa:#1685d6}
+html{background:#070b10;color-scheme:dark}
+body{background:radial-gradient(ellipse at top,#101c2a 0%,#070b10 48%,#05080c 100%);color:var(--texto)}
+header{background:linear-gradient(115deg,#03070b 0%,#0b2946 58%,#075c43 100%);border-bottom:1px solid #1d5d8c;box-shadow:0 5px 22px #0009}
+header h1{letter-spacing:1.2px}header p{color:#dcecff}
+nav{background:#0b121b;border-bottom:1px solid #26384a;box-shadow:0 4px 14px #0007}
+nav button{background:#111c28;color:#eaf4ff;border-color:#29445e}
+nav button.ativo{background:linear-gradient(120deg,#126fc3,#148b61);border-color:#238bce;color:#fff}
+main{color:var(--texto)}
+h2{color:#fff} .sub{color:#b5c4d3}
+.resumo,.cartao,.painel,.foto-item,form{background:linear-gradient(145deg,#141f2b,#0e151e);border-color:#2a3c4e;color:#f4f7fb;box-shadow:0 5px 18px #0005}
+.resumo{border-top:3px solid #2389df}.resumo:nth-child(2){border-top-color:#20b878}.resumo:nth-child(3){border-top-color:#fff}.resumo:nth-child(4){border-top-color:#e5a23c}
+.resumo strong{color:#fff}.resumo span,.cartao p,.foto-item p,small{color:#b3c0ce}
+.cartao h3{color:#fff}.obra-painel{border-left-color:#20b878;box-shadow:0 7px 22px #0007}.obra-painel .situacao{background:#103e30;color:#8af0bf}
+.indicador{background:#123d60;color:#b9e0ff}
+button,.botao{background:linear-gradient(120deg,#126fc3,#1686d5);color:#fff;border:1px solid #2689d1;box-shadow:0 2px 7px #0004}
+button.destaque{background:linear-gradient(120deg,#087b50,#159c68);border-color:#24b879}
+button.sec{background:#172738;color:#e5f2ff;border:1px solid #35516b}
+button.perigo{background:#3a1b22;color:#ffb9bd;border:1px solid #77323a}
+button:active{transform:translateY(1px)}
+label{color:#e7f0f8}input,select,textarea{background:#080e15;color:#f5f8fc;border:1px solid #38516a;color-scheme:dark}
+input::placeholder,textarea::placeholder{color:#8192a4}input:focus,select:focus,textarea:focus{outline:2px solid #1686d5;border-color:#1686d5}
+.vazio{background:#101923;color:#b9c6d4;border-color:#38516a}
+.profissionais{background:#0c151f;border-color:#2b4055}.profissionais summary{color:#8dcaff}
+.foto{background:#0b1118}.foto-item{border-color:#2b4055}
+.dinheiro,.positivo{color:#48d99a}.negativo{color:#ff777f}
+footer{color:#92a3b4}
+@media(hover:hover){button:hover{filter:brightness(1.12)}nav button:hover{border-color:#2389df}}
+</style>
+</head>
+<body>
+<header><h1>AV CONSTRUÇÕES</h1><p>Gestão de obras • Qualidade, compromisso e confiança</p></header>
+<nav id="menu">
+<button class="ativo" data-p="inicio">Início</button><button data-p="obras">Obras</button><button data-p="resumo">Resumo por obra</button><button data-p="diario">Diário</button><button data-p="etapas">Execução</button><button data-p="financeiro">Financeiro</button><button data-p="materiais">Materiais</button><button data-p="equipe">Equipe</button><button data-p="documentos">Documentos</button><button data-p="fotos">Fotos das etapas</button><button data-p="backup">Backup</button>
+</nav>
+<main>
+<section id="inicio" class="pagina ativa"><h2>Início — Resumo de cada obra</h2><p class="sub">Cada obra tem seu próprio resumo financeiro. Os valores gerais não são misturados.</p>
+<div id="inicioObras"><div class="vazio">Cadastre uma obra para ver aqui o resumo individual.</div></div>
+<div class="painel" style="margin-top:12px"><b>Visão individual das obras</b><p><small>Os custos são calculados pelos lançamentos vinculados a cada obra. Preencha o valor total contratado no cadastro para acompanhar o lucro estimado.</small></p></div></section>
+
+<section id="resumo" class="pagina"><h2>Resumo por obra</h2><p class="sub">Selecione uma obra para ver custos, mão de obra, materiais, aluguéis e andamento.</p><label>Obra<select id="resumoObra" class="obras-select" onchange="renderResumo()"></select></label><div id="painelResumo"><div class="vazio">Cadastre ou selecione uma obra para visualizar o resumo.</div></div><div class="acoes"><button class="destaque" onclick="imprimirResumo()">Imprimir / Salvar em PDF</button></div></section>
+
+<section id="obras" class="pagina"><div class="topo-lista"><h2>Obras</h2><button onclick="novo('obras')">+ Nova obra</button></div><div id="lista-obras"></div><form id="form-obras" hidden><h3 id="titulo-obras">Nova obra</h3><input type="hidden" name="id"><label>Nome da obra<input name="nome" required placeholder="Ex.: Casa de Cezar"></label><div class="linha"><label>Cliente<input name="cliente" placeholder="Nome do cliente"></label><label>Localização<input name="local" placeholder="Cidade / endereço"></label></div><div class="linha"><label>Data de início<input name="data" type="date"></label><label>Valor total contratado (R$)<input name="valorObra" type="number" min="0" step="0.01" placeholder="Ex.: 150000,00"></label></div><div class="linha"><label>Situação<select name="situacao"><option>Em andamento</option><option>Planejada</option><option>Concluída</option><option>Pausada</option></select></label></div><label>Observações<textarea name="obs"></textarea></label><div class="acoes"><button type="submit">Salvar obra</button><button type="button" class="sec" onclick="fechar('obras')">Cancelar</button></div></form></section>
+
+<section id="diario" class="pagina"><div class="topo-lista"><h2>Diário de obra</h2><button onclick="novo('diario')">+ Novo registro</button></div><div id="lista-diario"></div><form id="form-diario" hidden><h3>Novo registro</h3><input type="hidden" name="id"><label>Obra<select name="obra" class="obras-select" required></select></label><div class="linha"><label>Data<input name="data" type="date" required></label><label>Clima<select name="clima"><option>Não informado</option><option>Ensolarado</option><option>Nublado</option><option>Chuvoso</option></select></label></div><label>Serviços realizados<textarea name="servico" required></textarea></label><div class="profissionais"><b>Profissionais</b><p><small>Abra cada função pela setinha e descreva o trabalho realizado no dia.</small></p><details><summary>Ajudante</summary><label>O que o ajudante fez?<textarea name="ajudante" placeholder="Ex.: preparou massa, carregou materiais, limpou a obra..."></textarea></label></details><details><summary>Pedreiro</summary><label>O que o pedreiro fez?<textarea name="pedreiro" placeholder="Ex.: levantou paredes, fez reboco, assentou cerâmica..."></textarea></label></details></div><label>Equipe e ocorrências<textarea name="ocorrencias"></textarea></label><div class="acoes"><button>Salvar registro</button><button type="button" class="sec" onclick="fechar('diario')">Cancelar</button></div></form></section>
+
+<section id="etapas" class="pagina"><div class="topo-lista"><h2>Plano de execução</h2><button onclick="novo('etapas')">+ Nova etapa</button></div><div id="lista-etapas"></div><form id="form-etapas" hidden><h3>Nova etapa</h3><input type="hidden" name="id"><label>Obra<select name="obra" class="obras-select" required></select></label><label>Etapa<input name="nome" required placeholder="Ex.: Fundação"></label><div class="linha"><label>Previsão<input name="data" type="date"></label><label>Situação<select name="situacao"><option>A fazer</option><option>Em andamento</option><option>Concluída</option></select></label></div><label>Detalhes<textarea name="detalhes"></textarea></label><div class="acoes"><button>Salvar etapa</button><button type="button" class="sec" onclick="fechar('etapas')">Cancelar</button></div></form></section>
+
+<section id="financeiro" class="pagina"><div class="topo-lista"><h2>Financeiro</h2><button onclick="novo('financeiro')">+ Lançamento</button></div><div id="saldo" class="painel"></div><div id="lista-financeiro"></div><form id="form-financeiro" hidden><h3>Novo lançamento</h3><input type="hidden" name="id"><label>Obra<select name="obra" class="obras-select"></select></label><div class="linha"><label>Tipo<select name="tipo"><option>Entrada</option><option>Saída</option></select></label><label>Valor (R$)<input name="valor" type="number" min="0.01" step="0.01" required></label></div><label>Categoria da despesa/entrada<select name="categoria"><option>Outros</option><option>Mão de obra</option><option>Materiais</option><option>Aluguéis de equipamentos</option><option>Fretes e transporte</option><option>Taxas e documentação</option><option>Alimentação</option><option>Ferramentas</option><option>Serviços terceirizados</option></select></label><label>Descrição<input name="descricao" required placeholder="Ex.: Diária do pedreiro, cimento, aluguel de betoneira..."></label><label>Data<input name="data" type="date" required></label><div class="acoes"><button>Salvar lançamento</button><button type="button" class="sec" onclick="fechar('financeiro')">Cancelar</button></div></form></section>
+
+<section id="materiais" class="pagina"><div class="topo-lista"><h2>Materiais</h2><button onclick="novo('materiais')">+ Registrar material</button></div><div id="lista-materiais"></div><form id="form-materiais" hidden><h3>Registrar material</h3><input type="hidden" name="id"><label>Obra<select name="obra" class="obras-select"></select></label><label>Material<input name="nome" required placeholder="Ex.: Cimento"></label><div class="linha"><label>Quantidade<input name="quantidade" required placeholder="Ex.: 20 sacos"></label><label>Valor total (R$)<input name="valor" type="number" min="0" step="0.01"></label></div><label>Fornecedor<input name="fornecedor"></label><label>Data da compra<input name="data" type="date"></label><div class="acoes"><button>Salvar material</button><button type="button" class="sec" onclick="fechar('materiais')">Cancelar</button></div></form></section>
+
+<section id="equipe" class="pagina"><div class="topo-lista"><h2>Equipe e trabalhadores</h2><button onclick="novo('equipe')">+ Adicionar pessoa</button></div><div id="lista-equipe"></div><form id="form-equipe" hidden><h3>Adicionar pessoa</h3><input type="hidden" name="id"><label>Nome<input name="nome" required></label><div class="linha"><label>Função<input name="funcao" placeholder="Pedreiro, ajudante..."></label><label>Telefone<input name="telefone" type="tel"></label></div><label>Observações<textarea name="obs"></textarea></label><div class="acoes"><button>Salvar pessoa</button><button type="button" class="sec" onclick="fechar('equipe')">Cancelar</button></div></form></section>
+
+<section id="documentos" class="pagina"><div class="topo-lista"><h2>Documentos e anotações</h2><button onclick="novo('documentos')">+ Novo registro</button></div><div id="lista-documentos"></div><form id="form-documentos" hidden><h3>Novo documento</h3><input type="hidden" name="id"><label>Obra<select name="obra" class="obras-select"></select></label><label>Nome do documento<input name="nome" required placeholder="Ex.: Projeto arquitetônico"></label><label>Descrição ou localização do arquivo<textarea name="descricao" placeholder="Cole aqui o link do arquivo ou descreva onde está guardado."></textarea></label><label>Data<input name="data" type="date"></label><div class="acoes"><button>Salvar registro</button><button type="button" class="sec" onclick="fechar('documentos')">Cancelar</button></div></form></section>
+
+<section id="fotos" class="pagina"><div class="topo-lista"><div><h2>Fotos das etapas</h2><p class="sub">Registre a evolução da obra com fotos por etapa e data.</p></div><button onclick="novo('fotos')">+ Adicionar fotos</button></div><div id="lista-fotos"></div><form id="form-fotos" hidden><h3>Adicionar fotos da obra</h3><input type="hidden" name="id"><label>Obra<select name="obra" class="obras-select" required></select></label><div class="linha"><label>Etapa<select name="etapa"><option>Serviços iniciais</option><option>Fundação</option><option>Baldrame</option><option>Alvenaria</option><option>Instalações</option><option>Cobertura / Laje</option><option>Reboco</option><option>Pisos e revestimentos</option><option>Pintura</option><option>Esquadrias</option><option>Acabamento</option><option>Entrega</option><option>Outra</option></select></label><label>Data<input name="data" type="date"></label></div><label>Descrição<textarea name="descricao" placeholder="O que foi executado nesta etapa?"></textarea></label><label>Selecionar fotos<input id="arquivosFotos" type="file" accept="image/*" capture="environment" multiple required></label><small>As imagens serão reduzidas para economizar espaço neste aparelho. Faça backups regularmente.</small><div class="acoes"><button type="submit">Salvar fotos</button><button type="button" class="sec" onclick="fechar('fotos')">Cancelar</button></div></form></section>
+
+<section id="backup" class="pagina"><h2>Backup e segurança</h2><p class="sub">Guarde uma cópia dos seus registros para não depender apenas deste aparelho.</p><div class="painel"><p id="resumoBackup"></p><div class="acoes"><button onclick="exportar()">Baixar cópia de segurança</button><button class="sec" onclick="document.getElementById('arquivoBackup').click()">Restaurar cópia</button><input id="arquivoBackup" type="file" accept="application/json" hidden onchange="importar(event)"></div><p><small>Os dados desta versão ficam salvos neste navegador e aparelho. Se limpar os dados do navegador ou trocar de aparelho, use o backup para restaurar.</small></p></div></section>
+</main><footer>AV Construções • Gestão de Obras</footer>
+<script>
+const CHAVE='av_construcoes_portugues_v1';
+let dados=JSON.parse(localStorage.getItem(CHAVE)||'{"obras":[],"diario":[],"etapas":[],"financeiro":[],"materiais":[],"equipe":[],"documentos":[]}');
+dados.fotos=dados.fotos||[];dados.financeiro.forEach(x=>{if(!x.categoria)x.categoria='Outros'});
+const tipos=['obras','diario','etapas','financeiro','materiais','equipe','documentos','fotos'];
+const hoje=()=>new Date().toISOString().slice(0,10);
+function salvar(){localStorage.setItem(CHAVE,JSON.stringify(dados));render();}
+function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
+function moeda(v){return Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'})}
+function esc(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function nomeObra(x){return dados.obras.find(o=>o.id===x)?.nome||'Obra não identificada'}
+function card(t,sub,acoes){return `<article class="cartao"><h3>${esc(t)}</h3>${sub.map(x=>`<p>${x}</p>`).join('')}<div class="acoes">${acoes}</div></article>`}
+function botoes(tipo,x){return `<button class="sec" onclick="editar('${tipo}','${x.id}')">Editar</button><button class="perigo" onclick="excluir('${tipo}','${x.id}')">Excluir</button>`}
+function render(){
+ renderInicio();
+ let ent=dados.financeiro.filter(x=>x.tipo==='Entrada').reduce((a,x)=>a+Number(x.valor),0),sai=dados.financeiro.filter(x=>x.tipo==='Saída').reduce((a,x)=>a+Number(x.valor),0);
+ tipos.forEach(t=>{let el=document.getElementById('lista-'+t);if(!el)return;let arr=dados[t];if(!arr.length){el.innerHTML='<div class="vazio">Nenhum registro cadastrado ainda.</div>';return}
+ el.innerHTML=arr.slice().reverse().map(x=>{
+  if(t==='obras')return card(x.nome,[`Cliente: ${esc(x.cliente||'Não informado')}`,`Local: ${esc(x.local||'Não informado')} • ${esc(x.situacao||'')}`,esc(x.obs||'')],botoes(t,x));
+  if(t==='diario')return card(nomeObra(x.obra),[`Data: ${esc(x.data)} • Clima: ${esc(x.clima)}`,esc(x.servico),x.ajudante?`<b>Ajudante:</b> ${esc(x.ajudante)}`:'',x.pedreiro?`<b>Pedreiro:</b> ${esc(x.pedreiro)}`:'',esc(x.ocorrencias||'')].filter(Boolean),botoes(t,x));
+  if(t==='etapas')return card(x.nome,[`Obra: ${esc(nomeObra(x.obra))}`,`Previsão: ${esc(x.data||'Não definida')} • Situação: ${esc(x.situacao)}`,esc(x.detalhes||'')],botoes(t,x));
+  if(t==='financeiro')return card(`${x.tipo}: ${moeda(x.valor)}`,[`${esc(x.descricao)} • ${esc(x.data)}`,`Obra: ${esc(nomeObra(x.obra))}`],botoes(t,x));
+  if(t==='materiais')return card(x.nome,[`Obra: ${esc(nomeObra(x.obra))}`,`Quantidade: ${esc(x.quantidade)} • Valor: ${moeda(x.valor)}`,`Fornecedor: ${esc(x.fornecedor||'Não informado')} • ${esc(x.data||'')}`],botoes(t,x));
+  if(t==='equipe')return card(x.nome,[`Função: ${esc(x.funcao||'Não informada')} • Telefone: ${esc(x.telefone||'Não informado')}`,esc(x.obs||'')],botoes(t,x));
+  if(t==='fotos')return `<article class="cartao"><span class="indicador">${esc(x.etapa)}</span><h3>${esc(nomeObra(x.obra))}</h3><p>${esc(x.data||'')} • ${esc(x.descricao||'')}</p><div class="foto-grade">${(x.imagens||[]).map(src=>`<img class="foto" src="${src}" alt="Foto da etapa" loading="lazy">`).join('')}</div><div class="acoes"><button class="perigo" onclick="excluir('fotos','${x.id}')">Excluir registro</button></div></article>`;
+  return card(x.nome,[`Obra: ${esc(nomeObra(x.obra))}`,`Data: ${esc(x.data||'')}`,esc(x.descricao||'')],botoes(t,x));
+ }).join('');
+ });
+ document.querySelectorAll('.obras-select').forEach(s=>{let val=s.value;s.innerHTML='<option value="">Selecione a obra</option>'+dados.obras.map(o=>`<option value="${o.id}">${esc(o.nome)}</option>`).join('');s.value=val});
+ document.getElementById('saldo').innerHTML=`<b>Resumo financeiro</b><p class="positivo">Entradas: ${moeda(ent)}</p><p class="negativo">Saídas: ${moeda(sai)}</p><b>Saldo: ${moeda(ent-sai)}</b>`;
+ document.getElementById('resumoBackup').textContent=`Registros salvos neste aparelho: ${tipos.reduce((a,t)=>a+dados[t].length,0)}.`;renderResumo();
+}
+function renderInicio(){
+ const el=document.getElementById('inicioObras');if(!el)return;
+ if(!dados.obras.length){el.innerHTML='<div class="vazio">Nenhuma obra cadastrada ainda. Toque em Obras para cadastrar a primeira.</div>';return}
+ const total=(arr)=>arr.reduce((a,x)=>a+Number(x.valor||0),0);
+ el.innerHTML=dados.obras.map(o=>{
+  const fin=dados.financeiro.filter(x=>x.obra===o.id),saidas=fin.filter(x=>x.tipo==='Saída');
+  const entradas=total(fin.filter(x=>x.tipo==='Entrada'));
+  const despesas=total(saidas);
+  const porCategoria=(cat)=>total(saidas.filter(x=>(x.categoria||'Outros')===cat));
+  const mao=porCategoria('Mão de obra');
+  const materiaisFinanceiro=porCategoria('Materiais');
+  const materiaisRegistros=dados.materiais.filter(x=>x.obra===o.id);
+  const materiais= materiaisFinanceiro || total(materiaisRegistros);
+  const valorContrato=Number(o.valorObra||0);
+  const lucro=valorContrato-despesas;
+  const di=dados.diario.filter(x=>x.obra===o.id).length;
+  const fotos=dados.fotos.filter(x=>x.obra===o.id).reduce((a,x)=>a+(x.imagens||[]).length,0);
+  return `<article class="cartao obra-painel"><div class="obra-cabecalho"><div><h3>${esc(o.nome)}</h3><div class="mini-info"><span>Cliente: ${esc(o.cliente||'Não informado')}</span><span>${esc(o.local||'Local não informado')}</span></div></div><span class="situacao">${esc(o.situacao||'Em andamento')}</span></div>
+  <div class="grade">
+   <div class="resumo"><strong>${valorContrato?moeda(valorContrato):'Não informado'}</strong><span>Valor total da obra</span></div>
+   <div class="resumo"><strong>${moeda(despesas)}</strong><span>Despesa total</span></div>
+   <div class="resumo"><strong>${moeda(materiais)}</strong><span>Gastos com materiais</span></div>
+   <div class="resumo"><strong>${moeda(mao)}</strong><span>Gastos com mão de obra</span></div>
+   <div class="resumo"><strong>${valorContrato?moeda(lucro):'Informe o valor'}</strong><span>${valorContrato?'Lucro estimado':'Lucro estimado'}</span></div>
+   <div class="resumo"><strong>${moeda(entradas)}</strong><span>Valor recebido</span></div>
+  </div><div class="mini-info"><span>Diários: ${di}</span><span>Fotos: ${fotos}</span><span>Materiais cadastrados: ${materiaisRegistros.length}</span></div>
+  <div class="acoes"><button class="destaque" onclick="abrirResumoObra('${o.id}')">Ver resumo completo</button></div></article>`;
+ }).join('');
+}
+function abrirResumoObra(oid){abrir('resumo');const sel=document.getElementById('resumoObra');sel.value=oid;renderResumo();}
+function renderResumo(){let sel=document.getElementById('resumoObra');if(!sel)return;let oid=sel.value,el=document.getElementById('painelResumo');if(!oid){el.innerHTML='<div class="vazio">Selecione uma obra para visualizar os dados.</div>';return}let obra=dados.obras.find(o=>o.id===oid);if(!obra){el.innerHTML='<div class="vazio">Obra não encontrada.</div>';return}let fin=dados.financeiro.filter(x=>x.obra===oid),soma=(tipo,cat)=>fin.filter(x=>x.tipo===tipo&&((x.categoria||'Outros')===cat)).reduce((a,x)=>a+Number(x.valor||0),0),entrada=fin.filter(x=>x.tipo==='Entrada').reduce((a,x)=>a+Number(x.valor||0),0),saida=fin.filter(x=>x.tipo==='Saída').reduce((a,x)=>a+Number(x.valor||0),0),cats=['Mão de obra','Materiais','Aluguéis de equipamentos','Fretes e transporte','Taxas e documentação','Alimentação','Ferramentas','Serviços terceirizados','Outros'],di=dados.diario.filter(x=>x.obra===oid),et=dados.etapas.filter(x=>x.obra===oid),mat=dados.materiais.filter(x=>x.obra===oid),fotos=dados.fotos.filter(x=>x.obra===oid);el.innerHTML=`<div class="cartao"><h3>${esc(obra.nome)}</h3><p>Cliente: ${esc(obra.cliente||'Não informado')} • ${esc(obra.local||'')}</p><p>Situação: <b>${esc(obra.situacao||'')}</b> • Início: ${esc(obra.data||'Não informado')}</p></div><div class="grade"><div class="resumo"><strong>${moeda(entrada)}</strong><span>Total recebido</span></div><div class="resumo"><strong>${moeda(saida)}</strong><span>Total de despesas</span></div><div class="resumo"><strong>${moeda(entrada-saida)}</strong><span>Saldo da obra</span></div><div class="resumo"><strong>${di.length}</strong><span>Diários registrados</span></div></div><div class="cartao"><h3>Despesas por categoria</h3>${cats.map(c=>`<p>${esc(c)}: <b>${moeda(soma('Saída',c))}</b></p>`).join('')}<p><b>Total de despesas lançadas: ${moeda(saida)}</b></p><small>Os valores são calculados pelos lançamentos do Financeiro. Cadastre cada gasto uma única vez para evitar duplicidade.</small></div><div class="cartao"><h3>Materiais registrados</h3><p>${mat.length} registros • Total informado na aba Materiais: <b>${moeda(mat.reduce((a,x)=>a+Number(x.valor||0),0))}</b></p><h3>Etapas da execução</h3><p>${et.length} etapas (${et.filter(x=>x.situacao==='Concluída').length} concluídas)</p>${et.map(x=>`<p>• ${esc(x.nome)} — ${esc(x.situacao)}</p>`).join('')||'<small>Nenhuma etapa cadastrada.</small>'}</div><div class="cartao"><h3>Equipe e diário</h3><p>${di.length} registros de diário.</p>${di.slice().sort((a,b)=>(b.data||'').localeCompare(a.data||'')).map(x=>`<p><b>${esc(x.data)}:</b> ${esc(x.servico||'')} ${x.pedreiro?' | Pedreiro: '+esc(x.pedreiro):''} ${x.ajudante?' | Ajudante: '+esc(x.ajudante):''}</p>`).join('')||'<small>Nenhum diário registrado.</small>'}</div><div class="cartao"><h3>Registro fotográfico</h3><p>${fotos.reduce((a,x)=>a+(x.imagens||[]).length,0)} fotos em ${fotos.length} registros.</p>${fotos.map(x=>`<p>• ${esc(x.data)} — ${esc(x.etapa)} (${(x.imagens||[]).length} fotos)</p>`).join('')||'<small>Nenhuma foto cadastrada.</small>'}</div>`}
+function imprimirResumo(){let el=document.getElementById('painelResumo');if(!el||!document.getElementById('resumoObra').value){alert('Selecione uma obra primeiro.');return}let w=window.open('','_blank');if(!w){alert('Permita a abertura de pop-ups para imprimir o resumo.');return}w.document.write('<html><head><title>Resumo da obra</title><style>body{font:14px Arial;padding:24px;color:#182331}h2,h3{color:#123b5d}.cartao,.resumo{border:1px solid #ddd;padding:12px;margin:10px 0;border-radius:8px}.grade{display:grid;grid-template-columns:1fr 1fr;gap:8px}small{color:#666}</style></head><body><h2>AV CONSTRUÇÕES — RESUMO DA OBRA</h2>'+el.innerHTML+'</body></html>');w.document.close();w.focus();setTimeout(()=>w.print(),500)}
+async function comprimirFoto(file){return new Promise((resolve,reject)=>{let r=new FileReader();r.onerror=reject;r.onload=()=>{let im=new Image();im.onerror=reject;im.onload=()=>{let scale=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*scale);c.height=Math.round(im.height*scale);c.getContext('2d').drawImage(im,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.72))};im.src=r.result};r.readAsDataURL(file)})}
+document.getElementById('form-fotos').addEventListener('submit',async e=>{e.preventDefault();let f=e.currentTarget,files=[...document.getElementById('arquivosFotos').files];if(!files.length)return;let b=f.querySelector('button[type="submit"]');b.disabled=true;b.textContent='Processando fotos...';try{let o=Object.fromEntries(new FormData(f).entries());o.id=o.id||id();o.imagens=await Promise.all(files.map(comprimirFoto));dados.fotos.push(o);f.hidden=true;f.reset();salvar();alert('Fotos salvas na obra. Faça backup regularmente.')}catch(err){alert('Não foi possível processar uma das fotos. Tente selecionar menos imagens.')}finally{b.disabled=false;b.textContent='Salvar fotos'}});
+function abrir(p){document.querySelectorAll('.pagina').forEach(x=>x.classList.toggle('ativa',x.id===p));document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('ativo',x.dataset.p===p));window.scrollTo(0,0)}
+document.getElementById('menu').addEventListener('click',e=>{let b=e.target.closest('button[data-p]');if(b)abrir(b.dataset.p)});
+function novo(t){let f=document.getElementById('form-'+t);f.reset();f.elements.id.value='';if(f.elements.data)f.elements.data.value=hoje();f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'start'});render()}
+function fechar(t){document.getElementById('form-'+t).hidden=true}
+function editar(t,ident){let x=dados[t].find(a=>a.id===ident),f=document.getElementById('form-'+t);if(!x)return;f.reset();Object.keys(x).forEach(k=>{if(f.elements[k])f.elements[k].value=x[k]??''});f.hidden=false;f.scrollIntoView({behavior:'smooth',block:'start'});render()}
+function excluir(t,ident){if(confirm('Tem certeza de que deseja excluir este registro?')){dados[t]=dados[t].filter(x=>x.id!==ident);salvar()}}
+tipos.forEach(t=>document.getElementById('form-'+t).addEventListener('submit',e=>{e.preventDefault();let f=e.currentTarget,o=Object.fromEntries(new FormData(f).entries());o.id=o.id||id();let i=dados[t].findIndex(x=>x.id===o.id);if(i>=0)dados[t][i]=o;else dados[t].push(o);f.hidden=true;salvar()}));
+function exportar(){let blob=new Blob([JSON.stringify(dados,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='backup-av-construcoes-'+hoje()+'.json';a.click();URL.revokeObjectURL(a.href)}
+function importar(e){let file=e.target.files[0];if(!file)return;let r=new FileReader();r.onload=()=>{try{let d=JSON.parse(r.result);if(!tipos.every(t=>Array.isArray(d[t])))throw Error();if(confirm('A restauração substituirá os registros atuais. Deseja continuar?')){dados=d;salvar();alert('Cópia restaurada com sucesso.')}}catch{alert('Não foi possível ler esse arquivo de cópia.')}e.target.value=''};r.readAsText(file)}
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+render();
+</script>
+</body></html>
